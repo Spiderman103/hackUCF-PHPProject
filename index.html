@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Project - HackUCF</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        #response {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #f9f9f9;
+            border-left: 4px solid #4CAF50;
+            border-radius: 4px;
+            white-space: pre-wrap;
+            display: none;
+        }
+        .loading {
+            color: #666;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔒 HackUCF API Project</h1>
+        <p>Click the button below to fetch data from JSONPlaceholder API through our PHP backend.</p>
+        
+        <button onclick="fetchData()">Fetch Data from API</button>
+        
+        <div id="response"></div>
+    </div>
+
+    <script>
+        function fetchData() 
+        {
+            const responseDiv = document.getElementById('response');
+            
+            responseDiv.style.display = 'block';
+            responseDiv.innerHTML = '<p class="loading">Loading data...</p>';
+            
+            fetch('api.php')
+                .then(response =>
+                {
+                    if (!response.ok)
+                    {
+                        throw new Error('Network response was not ok');
+                    }
+                    return response.json();
+                })
+                .then(data =>
+                {
+                    console.log('Data received:', data);
+                    
+                    responseDiv.innerHTML = `
+                        <h3>✅ Response from JSONPlaceholder:</h3>
+                        <p><strong>User ID:</strong> ${data.userId}</p>
+                        <p><strong>Post ID:</strong> ${data.id}</p>
+                        <p><strong>Title:</strong> ${data.title}</p>
+                        <p><strong>Body:</strong> ${data.body}</p>
+                    `;
+                })
+                .catch(error =>
+                {
+                    console.error('Error:', error);
+                    responseDiv.innerHTML = `
+                        <h3>❌ Error:</h3>
+                        <p>${error.message}</p>
+                    `;
+                });
+        }
+    </script>
+</body>
+</html>
